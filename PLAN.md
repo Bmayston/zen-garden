@@ -1,8 +1,15 @@
 # Aquarium game: build plan
 
-Working title: **TBD** (pick from the three options in the chat reply). Original game: no names, art, sounds or characters taken from any existing game.
+Title: **Mizu Garden**. Original game: no names, art, sounds or characters taken from any existing game.
 
-Status: **draft, waiting for go-ahead.** It assumes the recommended stack below; if you pick something else, I'll revise it before any code is written.
+Status: **approved.** Expo + Skia, built in `game/`. **Android is the primary target and test device**; iOS stays supported by Expo but is not tested until later.
+
+Art direction: a calm water garden painted in ink wash and layered paper. Rounded, paper-cut, koi-like fish (but not koi), seed pellets, stamped bronze-disc coins, muted jade and washi tones. The threat is a heron's shadow and grabbing beak.
+
+| Milestone | State |
+|---|---|
+| M0 Scaffold | ✅ done, awaiting on-device check |
+| M1 Smallest playable | next |
 
 ---
 
@@ -122,17 +129,15 @@ Each ends with: it runs on your phone via Expo Go, tests pass, and I give you a 
 
 ---
 
-## 4. Dependencies to approve
+## 4. Dependencies (approved)
 
 All of these work in Expo Go, so no custom native build is needed until store release:
 
-`expo`, `typescript`, `@shopify/react-native-skia`, `react-native-reanimated`, `expo-haptics`, `@react-native-async-storage/async-storage`, `jest-expo`, plus `eslint`/`prettier` (dev only).
+`expo`, `typescript`, `@shopify/react-native-skia`, `react-native-reanimated`, `expo-haptics`, `@react-native-async-storage/async-storage`, `jest-expo`, plus `eslint`/`prettier` (dev only). Installed at M0.
 
 Anything beyond this list: I'll ask first.
 
-## 5. Open questions (answer in chat)
+## 5. Notes and decisions
 
-1. Platforms: iOS, Android or both? What phone will you test on?
-2. Stack: happy with Expo + Skia, or do you prefer Godot or Flutter?
-3. Name and art direction: which of the three options?
-4. Repo: build in `game/` inside this repo (which currently holds CSS Zen Garden files), or should the game live in a fresh repo?
+- Expo SDK 58. Reanimated 4 needs its companion `react-native-worklets`, which is part of Reanimated (no extra approval needed).
+- Each frame is handed to Skia's native view directly (`SkiaViewApi.setJsiProperty`) to avoid a React re-render per frame. If a future Skia update removes this, the fallback is a `<Canvas>` with a `<Picture>` driven by a shared value.
